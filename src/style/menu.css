@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Base & Layout Styling
+   ========================================================================== */
+.menu-page {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.menu-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Header Styling
+   ========================================================================== */
+.menu-header {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.menu-main-title {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.menu-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Grid System
+   ========================================================================== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* ==========================================================================
+   Card Styling & Animations
+   ========================================================================== */
+.menu-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.menu-card-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Dynamic Tags */
+.menu-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: #ff4757;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(255, 71, 87, 0.3);
+  z-index: 1;
+}
+
+/* Inner Content Layout */
+.menu-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  padding-right: 70px; /* Prevents text clashing with absolute badge */
+}
+
+.item-name {
+  font-size: 1.25rem;
+  color: #2d3436;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.item-price {
+  font-size: 1.15rem;
+  color: #2ed573;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.item-category {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #a4b0be;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.item-description {
+  font-size: 0.95rem;
+  color: #747d8c;
+  line-height: 1.5;
+  margin: 0 0 25px 0;
+  flex-grow: 1; /* Pushes button to bottom if descriptions vary in size */
+}
+
+/* Button & Active States */
+.add-to-box-btn {
+  background-color: #2f3542;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-to-box-btn:hover {
+  background-color: #2ed573;
+}
+
+.add-to-box-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Keyframe Animations
+   ========================================================================== */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Media Queries (Responsive Breakpoints)
+   ========================================================================== */
+
+/* Medium Devices (Tablets, small laptops) */
+@media (max-width: 992px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .menu-main-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* Small Devices (Mobile Phones) */
+@media (max-width: 600px) {
+  .menu-page {
+    padding: 20px 15px;
+  }
+
+  .menu-header {
+    margin-bottom: 30px;
+  }
+
+  .menu-main-title {
+    font-size: 1.8rem;
+  }
+
+  .menu-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .menu-card-header {
+    padding-right: 0; 
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Fixed Mobile Badge Bug */
+  .menu-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    margin-bottom: 0;
+  }
+  
+  .menu-card-body {
+    padding: 45px 20px 20px 20px; /* Extra top padding to make space for badge */
+  }
+}
